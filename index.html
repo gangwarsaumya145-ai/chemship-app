@@ -175,7 +175,7 @@ $('start').onclick=async()=>{const ch=[...$('chs').querySelectorAll(':checked')]
   s.textContent='';run(q)}catch(e){s.textContent='AI unavailable — using built-in questions.';run(offline(ch,n))}
  $('start').disabled=false};
 function run(qs){let i=0,score=0;const weak={},box=$('quiz');box.hidden=false;$('setup').hidden=true;
- box.scrollIntoView();const show=()=>{box.replaceChildren();const x=qs[i];
+ box.scrollIntoView();const show=()=>{box.replaceChildren();const edit=el('button','Change chapters');edit.onclick=()=>{box.hidden=true;$('setup').hidden=false};box.append(edit);const x=qs[i];
   if(!x){const bad=Object.keys(weak);me.scores=[...me.scores,{d:today,score,of:qs.length,weak:bad,ch:[...$('chs').querySelectorAll(':checked')].map(i=>i.value)}].slice(-20);save('profile',me);
    box.append(el('h3',`Score: ${score}/${qs.length}`),el('p',bad.length?'Revise: '+bad.join(', '):'Clean sweep. Even I’m impressed, briefly.'));
    const b=el('button','Practise again','go');b.onclick=()=>{box.hidden=true;$('setup').hidden=false};box.append(b);return}

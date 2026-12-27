@@ -220,7 +220,7 @@ document.querySelectorAll('.bottle').forEach(b=>{let at,moved,g;b.onpointerdown=
 for(let i=0;i<14;i++){const m=el('i',['⌬','⚛','⬡','•'][i%4],'mol');m.style.cssText=`left:${i*37%97}%;top:${i*53%93}%;animation-delay:-${i}s`;document.body.append(m)}
 go('Home');
 (async()=>{try{const c=window.claude;if(!c){
- ai=async(input,o={})=>{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:typeof input==='string'?[{role:'user',content:input}]:input,json:o.json})});if(!r.ok)throw 0;const {text}=await r.json();if(o.onText)o.onText({text});return{text}};
+ ai=async(input,o={})=>{const r=await fetch('https://chemship2-api.onrender.com/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:typeof input==='string'?[{role:'user',content:input}]:input,json:o.json})});if(!r.ok)throw 0;const {text}=await r.json();if(o.onText)o.onText({text});return{text}};
  ai.json=async p=>JSON.parse((await ai(p,{json:true})).text);
  const read=k=>{try{return JSON.parse(localStorage.getItem('cs-'+k))}catch(e){return null}};
  me={...me,...read('profile')};history=read('chat')?.history||[];history.forEach(m=>bubble(m.content,m.role==='user'));
